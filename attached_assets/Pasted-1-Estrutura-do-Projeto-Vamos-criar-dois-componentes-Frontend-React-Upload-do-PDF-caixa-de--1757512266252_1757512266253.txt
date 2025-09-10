@@ -1,0 +1,187 @@
+1️⃣ Estrutura do Projeto
+
+Vamos criar dois componentes:
+
+Frontend (React) → Upload do PDF, caixa de perguntas e exibição de respostas.
+
+Backend (Node.js + Express) → Extrai texto do PDF e conversa com a API da OpenAI.
+
+Estrutura recomendada:
+
+chatbot-pdf/
+ ├─ backend/
+ │   ├─ server.js
+ │   ├─ package.json
+ ├─ frontend/
+ │   ├─ src/
+ │   │   ├─ App.js
+ │   │   ├─ components/
+ │   │   │   ├─ Chatbot.js
+ │   │   │   ├─ PdfUploader.js
+ │   ├─ package.json
+
+2️⃣ Criar o Backend (Node.js + Express)
+
+No diretório backend:
+
+Instalar dependências:
+npm init -y
+npm install express cors openai pdf-parse dotenv
+
+Criar arquivo .env
+OPENAI_API_KEY=sua_chave_aqui
+
+Criar server.js
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+import fileUpload from "express-fileupload";
+import pdfParse from "pdf-parse";
+import OpenAI from "openai";
+
+dotenv.config();
+const app = express();
+app.use(cors());
+app.use(express.json());
+app.use(fileUpload());
+
+const client = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
+
+// Upload e extração de texto do PDF
+app.post("/upload", async (req, res) => {
+  try {
+    if (!req.files || !req.files.pdf) {
+      return res.status(400).send("Nenhum arquivo enviado.");
+    }
+    const dataBuffer = req.files.pdf.data;
+    const pdfData = await pdfParse(dataBuffer);
+    res.json({ text: pdfData.text });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Chat com base no texto do PDF
+app.post("/ask", async (req, res) => {
+  try {
+    const { question, pdfText } = req.body;
+    const response = await client.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [
+        {
+          role: "system",
+          content: "Você é um assistente que responde perguntas com base no PDF fornecido.",
+        },
+        {
+          role: "user",
+          content: `Texto do PDF: ${pdfText}\n\nPergunta: ${question}`,
+        },
+      ],
+    });
+
+    res.json({ answer: response.choices[0].message.content });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.listen(5000, () => console.log("🚀 Backend rodando em http://localhost:5000"));
+
+3️⃣ Criar o Frontend (React)
+
+No diretório frontend:
+
+Criar app React
+npx create-react-app .
+npm install axios
+
+src/components/PdfUploader.js
+import React, { useState } from "react";
+import axios from "axios";
+
+function PdfUploader({ setPdfText }) {
+  const [file, setFile] = useState(null);
+
+  const handleUpload = async () => {
+    const formData = new FormData();
+    formData.append("pdf", file);
+
+    const res = await axios.post("http://localhost:5000/upload", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+    setPdfText(res.data.text);
+  };
+
+  return (
+    <div className="p-4 border rounded">
+      <input type="file" accept="application/pdf" onChange={(e) => setFile(e.target.files[0])} />
+      <button onClick={handleUpload} disabled={!file}>
+        📄 Enviar PDF
+      </button>
+    </div>
+  );
+}
+
+export default PdfUploader;
+
+src/components/Chatbot.js
+import React, { useState } from "react";
+import axios from "axios";
+
+function Chatbot({ pdfText }) {
+  const [question, setQuestion] = useState("");
+  const [answer, setAnswer] = useState("");
+
+  const handleAsk = async () => {
+    const res = await axios.post("http://localhost:5000/ask", {
+      question,
+      pdfText,
+    });
+    setAnswer(res.data.answer);
+  };
+
+  return (
+    <div className="p-4 border rounded mt-4">
+      <h3>🤖 Chatbot do PDF</h3>
+      <textarea
+        rows="3"
+        placeholder="Digite sua pergunta..."
+        value={question}
+        onChange={(e) => setQuestion(e.target.value)}
+      />
+      <br />
+      <button onClick={handleAsk} disabled={!pdfText || !question}>
+        Perguntar
+      </button>
+      {answer && (
+        <div className="mt-4 p-2 border bg-gray-100">
+          <strong>Resposta:</strong>
+          <p>{answer}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default Chatbot;
+
+src/App.js
+import React, { useState } from "react";
+import PdfUploader from "./components/PdfUploader";
+import Chatbot from "./components/Chatbot";
+
+function App() {
+  const [pdfText, setPdfText] = useState("");
+
+  return (
+    <div className="App p-4">
+      <h1>📚 Chatbot PDF</h1>
+      <PdfUploader setPdfText={setPdfText} />
+      {pdfText && <Chatbot pdfText={pdfText} />}
+    </div>
+  );
+}
+
+export default App;

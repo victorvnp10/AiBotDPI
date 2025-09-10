@@ -1,0 +1,75 @@
+Files uploaded: {successful: Array(1)}
+Console.js:61 Processing PDF natively with OpenAI: Ofício n- 1-2DPI-2040.pdf
+Console.js:61 Processed PDF: Ofício n- 1-2DPI-2040.pdf, size: 396537 bytes
+injected.js:278  POST https://fad36bb8-c1e3-45d8-a708-ae59413e2346-00-1xn668dtr1btw.worf.replit.dev/api/chat/completions 500 (Internal Server Error)
+window.fetch @ Network.js:219
+apply @ injected.js:278
+sendChatMessage @ openai.ts:27
+fn @ @tanstack_react-query.js?v=6a729092:1189
+run @ @tanstack_react-query.js?v=6a729092:494
+start @ @tanstack_react-query.js?v=6a729092:536
+execute @ @tanstack_react-query.js?v=6a729092:1225
+await in execute
+mutate @ @tanstack_react-query.js?v=6a729092:2630
+sendChatMessage2 @ use-chat.tsx:167
+await in sendChatMessage2
+handleSendMessage @ chat-interface.tsx:55
+handleKeyDown @ chat-interface.tsx:67
+callCallback2 @ chunk-WERSD76P.js?v=6a729092:3674
+invokeGuardedCallbackDev @ chunk-WERSD76P.js?v=6a729092:3699
+invokeGuardedCallback @ chunk-WERSD76P.js?v=6a729092:3733
+invokeGuardedCallbackAndCatchFirstError @ chunk-WERSD76P.js?v=6a729092:3736
+executeDispatch @ chunk-WERSD76P.js?v=6a729092:7014
+processDispatchQueueItemsInOrder @ chunk-WERSD76P.js?v=6a729092:7034
+processDispatchQueue @ chunk-WERSD76P.js?v=6a729092:7043
+dispatchEventsForPlugins @ chunk-WERSD76P.js?v=6a729092:7051
+(anonymous) @ chunk-WERSD76P.js?v=6a729092:7174
+batchedUpdates$1 @ chunk-WERSD76P.js?v=6a729092:18913
+batchedUpdates @ chunk-WERSD76P.js?v=6a729092:3579
+dispatchEventForPluginEventSystem @ chunk-WERSD76P.js?v=6a729092:7173
+dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay @ chunk-WERSD76P.js?v=6a729092:5478
+dispatchEvent @ chunk-WERSD76P.js?v=6a729092:5472
+dispatchDiscreteEvent @ chunk-WERSD76P.js?v=6a729092:5449Understand this error
+Console.js:61 Error sending message: Error: Falha ao enviar mensagem
+    at Object.sendChatMessage [as mutationFn] (openai.ts:36:11)
+Mt.forEach.n.<computed> @ Console.js:61
+sendChatMessage2 @ use-chat.tsx:182
+await in sendChatMessage2
+handleSendMessage @ chat-interface.tsx:55
+handleKeyDown @ chat-interface.tsx:67
+callCallback2 @ chunk-WERSD76P.js?v=6a729092:3674
+invokeGuardedCallbackDev @ chunk-WERSD76P.js?v=6a729092:3699
+invokeGuardedCallback @ chunk-WERSD76P.js?v=6a729092:3733
+invokeGuardedCallbackAndCatchFirstError @ chunk-WERSD76P.js?v=6a729092:3736
+executeDispatch @ chunk-WERSD76P.js?v=6a729092:7014
+processDispatchQueueItemsInOrder @ chunk-WERSD76P.js?v=6a729092:7034
+processDispatchQueue @ chunk-WERSD76P.js?v=6a729092:7043
+dispatchEventsForPlugins @ chunk-WERSD76P.js?v=6a729092:7051
+(anonymous) @ chunk-WERSD76P.js?v=6a729092:7174
+batchedUpdates$1 @ chunk-WERSD76P.js?v=6a729092:18913
+batchedUpdates @ chunk-WERSD76P.js?v=6a729092:3579
+dispatchEventForPluginEventSystem @ chunk-WERSD76P.js?v=6a729092:7173
+dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay @ chunk-WERSD76P.js?v=6a729092:5478
+dispatchEvent @ chunk-WERSD76P.js?v=6a729092:5472
+dispatchDiscreteEvent @ chunk-WERSD76P.js?v=6a729092:5449Understand this error
+Console.js:61 Error sending message: Error: Falha ao enviar mensagem
+    at Object.sendChatMessage [as mutationFn] (openai.ts:36:11)
+Mt.forEach.n.<computed> @ Console.js:61
+handleSendMessage @ chat-interface.tsx:60
+await in handleSendMessage
+handleKeyDown @ chat-interface.tsx:67
+callCallback2 @ chunk-WERSD76P.js?v=6a729092:3674
+invokeGuardedCallbackDev @ chunk-WERSD76P.js?v=6a729092:3699
+invokeGuardedCallback @ chunk-WERSD76P.js?v=6a729092:3733
+invokeGuardedCallbackAndCatchFirstError @ chunk-WERSD76P.js?v=6a729092:3736
+executeDispatch @ chunk-WERSD76P.js?v=6a729092:7014
+processDispatchQueueItemsInOrder @ chunk-WERSD76P.js?v=6a729092:7034
+processDispatchQueue @ chunk-WERSD76P.js?v=6a729092:7043
+dispatchEventsForPlugins @ chunk-WERSD76P.js?v=6a729092:7051
+(anonymous) @ chunk-WERSD76P.js?v=6a729092:7174
+batchedUpdates$1 @ chunk-WERSD76P.js?v=6a729092:18913
+batchedUpdates @ chunk-WERSD76P.js?v=6a729092:3579
+dispatchEventForPluginEventSystem @ chunk-WERSD76P.js?v=6a729092:7173
+dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay @ chunk-WERSD76P.js?v=6a729092:5478
+dispatchEvent @ chunk-WERSD76P.js?v=6a729092:5472
+dispatchDiscreteEvent @ chunk-WERSD76P.js?v=6a729092:5449Understand this error

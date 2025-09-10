@@ -1,0 +1,83 @@
+No painel lateral, abra o arquivo pyproject.toml (ou o campo Packages) e adicione estas bibliotecas:
+
+openai → integração com API da OpenAI
+
+pdfplumber → leitura de PDFs
+
+tiktoken → dividir textos grandes em pedaços (chunks)
+
+python-dotenv → guardar a chave da API com segurança
+
+Exemplo via terminal do Replit:
+
+pip install openai pdfplumber tiktoken python-dotenv
+
+3️⃣ Criar arquivo .env com a chave da OpenAI
+
+No painel lateral do Replit, clique em Secrets (ícone de cadeado).
+Adicione:
+
+Key: OPENAI_API_KEY
+
+Value: sua chave da OpenAI.
+
+4️⃣ Estrutura do Código
+
+Crie um arquivo main.py com o seguinte conteúdo:
+
+import os
+import pdfplumber
+import tiktoken
+from openai import OpenAI
+
+# 1. Carregar API Key
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+# 2. Função para extrair texto do PDF
+def extrair_texto_pdf(caminho_pdf):
+    texto = ""
+    with pdfplumber.open(caminho_pdf) as pdf:
+        for pagina in pdf.pages:
+            texto += pagina.extract_text() + "\n"
+    return texto
+
+# 3. Função para dividir texto em chunks (evitar limite de tokens)
+def dividir_em_chunks(texto, max_tokens=2000):
+    enc = tiktoken.get_encoding("cl100k_base")
+    tokens = enc.encode(texto)
+    chunks = []
+    for i in range(0, len(tokens), max_tokens):
+        pedaço = enc.decode(tokens[i:i+max_tokens])
+        chunks.append(pedaço)
+    return chunks
+
+# 4. Função para perguntar ao chatbot sobre o PDF
+def perguntar_pdf(pergunta, texto_pdf):
+    partes = dividir_em_chunks(texto_pdf)
+    respostas = []
+
+    for parte in partes:
+        resposta = client.chat.completions.create(
+            model="gpt-4o-mini",  # pode usar gpt-4o também
+            messages=[
+                {"role": "system", "content": "Você é um assistente que responde perguntas com base no PDF fornecido."},
+                {"role": "user", "content": f"Baseado no seguinte texto: {parte}\n\nPergunta: {pergunta}"}
+            ]
+        )
+        respostas.append(resposta.choices[0].message.content)
+
+    # Consolida respostas
+    return "\n".join(respostas)
+
+# 5. Programa principal
+if __name__ == "__main__":
+    caminho_pdf = "meu_arquivo.pdf"  # PDF deve estar na pasta do projeto
+    texto_pdf = extrair_texto_pdf(caminho_pdf)
+
+    print("✅ PDF carregado! Agora você pode fazer perguntas.")
+    while True:
+        pergunta = input("\nDigite sua pergunta (ou 'sair'): ")
+        if pergunta.lower() == "sair":
+            break
+        resposta = perguntar_pdf(pergunta, texto_pdf)
+        print("\n🤖 Resposta do chatbot:\n", resposta)

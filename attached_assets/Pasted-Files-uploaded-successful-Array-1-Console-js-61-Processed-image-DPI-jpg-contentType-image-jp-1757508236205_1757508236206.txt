@@ -1,0 +1,61 @@
+Files uploaded: {successful: Array(1)}
+Console.js:61 Processed image: DPI.jpg, contentType: image/jpeg, size: 90718 bytes
+Console.js:61 Base64 prefix: data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD...
+injected.js:278  POST https://fad36bb8-c1e3-45d8-a708-ae59413e2346-00-1xn668dtr1btw.worf.replit.dev/api/messages 413 (Request Entity Too Large)
+window.fetch @ Network.js:219
+apply @ injected.js:278
+apiRequest @ queryClient.ts:15
+mutationFn @ use-chat.tsx:42
+fn @ @tanstack_react-query.js?v=fa1f873e:1189
+run @ @tanstack_react-query.js?v=fa1f873e:494
+start @ @tanstack_react-query.js?v=fa1f873e:536
+execute @ @tanstack_react-query.js?v=fa1f873e:1225
+await in execute
+mutate @ @tanstack_react-query.js?v=fa1f873e:2630
+sendChatMessage2 @ use-chat.tsx:91
+await in sendChatMessage2
+handleSendMessage @ chat-interface.tsx:55
+handleKeyDown @ chat-interface.tsx:67
+callCallback2 @ chunk-RPCDYKBN.js?v=fa1f873e:3674
+invokeGuardedCallbackDev @ chunk-RPCDYKBN.js?v=fa1f873e:3699
+invokeGuardedCallback @ chunk-RPCDYKBN.js?v=fa1f873e:3733
+invokeGuardedCallbackAndCatchFirstError @ chunk-RPCDYKBN.js?v=fa1f873e:3736
+executeDispatch @ chunk-RPCDYKBN.js?v=fa1f873e:7014
+processDispatchQueueItemsInOrder @ chunk-RPCDYKBN.js?v=fa1f873e:7034
+processDispatchQueue @ chunk-RPCDYKBN.js?v=fa1f873e:7043
+dispatchEventsForPlugins @ chunk-RPCDYKBN.js?v=fa1f873e:7051
+(anonymous) @ chunk-RPCDYKBN.js?v=fa1f873e:7174
+batchedUpdates$1 @ chunk-RPCDYKBN.js?v=fa1f873e:18913
+batchedUpdates @ chunk-RPCDYKBN.js?v=fa1f873e:3579
+dispatchEventForPluginEventSystem @ chunk-RPCDYKBN.js?v=fa1f873e:7173
+dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay @ chunk-RPCDYKBN.js?v=fa1f873e:5478
+dispatchEvent @ chunk-RPCDYKBN.js?v=fa1f873e:5472
+dispatchDiscreteEvent @ chunk-RPCDYKBN.js?v=fa1f873e:5449Understand this error
+Console.js:61 Error sending message: Error: 413: {"message":"request entity too large"}
+    at throwIfResNotOk (queryClient.ts:6:11)
+    at async apiRequest (queryClient.ts:22:3)
+    at async Object.mutationFn (use-chat.tsx:42:24)
+Mt.forEach.n.<computed> @ Console.js:61
+sendChatMessage2 @ use-chat.tsx:168
+await in sendChatMessage2
+handleSendMessage @ chat-interface.tsx:55
+handleKeyDown @ chat-interface.tsx:67
+callCallback2 @ chunk-RPCDYKBN.js?v=fa1f873e:3674
+invokeGuardedCallbackDev @ chunk-RPCDYKBN.js?v=fa1f873e:3699
+invokeGuardedCallback @ chunk-RPCDYKBN.js?v=fa1f873e:3733
+invokeGuardedCallbackAndCatchFirstError @ chunk-RPCDYKBN.js?v=fa1f873e:3736
+executeDispatch @ chunk-RPCDYKBN.js?v=fa1f873e:7014
+processDispatchQueueItemsInOrder @ chunk-RPCDYKBN.js?v=fa1f873e:7034
+processDispatchQueue @ chunk-RPCDYKBN.js?v=fa1f873e:7043
+dispatchEventsForPlugins @ chunk-RPCDYKBN.js?v=fa1f873e:7051
+(anonymous) @ chunk-RPCDYKBN.js?v=fa1f873e:7174
+batchedUpdates$1 @ chunk-RPCDYKBN.js?v=fa1f873e:18913
+batchedUpdates @ chunk-RPCDYKBN.js?v=fa1f873e:3579
+dispatchEventForPluginEventSystem @ chunk-RPCDYKBN.js?v=fa1f873e:7173
+dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay @ chunk-RPCDYKBN.js?v=fa1f873e:5478
+dispatchEvent @ chunk-RPCDYKBN.js?v=fa1f873e:5472
+dispatchDiscreteEvent @ chunk-RPCDYKBN.js?v=fa1f873e:5449Understand this error
+Console.js:61 Error sending message: Error: 413: {"message":"request entity too large"}
+    at throwIfResNotOk (queryClient.ts:6:11)
+    at async apiRequest (queryClient.ts:22:3)
+    at async Object.mutationFn (use-chat.tsx:42:24)

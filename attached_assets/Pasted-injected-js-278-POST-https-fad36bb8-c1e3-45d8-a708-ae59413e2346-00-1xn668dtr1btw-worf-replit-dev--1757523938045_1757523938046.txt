@@ -1,0 +1,53 @@
+injected.js:278  POST https://fad36bb8-c1e3-45d8-a708-ae59413e2346-00-1xn668dtr1btw.worf.replit.dev/api/chat/completions 500 (Internal Server Error)
+window.fetch @ Network.js:219
+apply @ injected.js:278
+sendChatMessage @ openai.ts:27
+fn @ @tanstack_react-query.js?v=a19335ab:1189
+run @ @tanstack_react-query.js?v=a19335ab:494
+start @ @tanstack_react-query.js?v=a19335ab:536
+execute @ @tanstack_react-query.js?v=a19335ab:1225
+await in execute
+mutate @ @tanstack_react-query.js?v=a19335ab:2630
+sendChatMessage2 @ use-chat.tsx:210
+await in sendChatMessage2
+handleSendMessage @ chat-interface.tsx:55
+handleKeyDown @ chat-interface.tsx:67
+callCallback2 @ chunk-WERSD76P.js?v=a19335ab:3674
+invokeGuardedCallbackDev @ chunk-WERSD76P.js?v=a19335ab:3699
+invokeGuardedCallback @ chunk-WERSD76P.js?v=a19335ab:3733
+invokeGuardedCallbackAndCatchFirstError @ chunk-WERSD76P.js?v=a19335ab:3736
+executeDispatch @ chunk-WERSD76P.js?v=a19335ab:7014
+processDispatchQueueItemsInOrder @ chunk-WERSD76P.js?v=a19335ab:7034
+processDispatchQueue @ chunk-WERSD76P.js?v=a19335ab:7043
+dispatchEventsForPlugins @ chunk-WERSD76P.js?v=a19335ab:7051
+(anonymous) @ chunk-WERSD76P.js?v=a19335ab:7174
+batchedUpdates$1 @ chunk-WERSD76P.js?v=a19335ab:18913
+batchedUpdates @ chunk-WERSD76P.js?v=a19335ab:3579
+dispatchEventForPluginEventSystem @ chunk-WERSD76P.js?v=a19335ab:7173
+dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay @ chunk-WERSD76P.js?v=a19335ab:5478
+dispatchEvent @ chunk-WERSD76P.js?v=a19335ab:5472
+dispatchDiscreteEvent @ chunk-WERSD76P.js?v=a19335ab:5449Understand this error
+Console.js:61 Error sending message: Error: Falha ao enviar mensagem
+    at Object.sendChatMessage [as mutationFn] (openai.ts:36:11)
+Mt.forEach.n.<computed> @ Console.js:61
+sendChatMessage2 @ use-chat.tsx:225
+await in sendChatMessage2
+handleSendMessage @ chat-interface.tsx:55
+handleKeyDown @ chat-interface.tsx:67
+callCallback2 @ chunk-WERSD76P.js?v=a19335ab:3674
+invokeGuardedCallbackDev @ chunk-WERSD76P.js?v=a19335ab:3699
+invokeGuardedCallback @ chunk-WERSD76P.js?v=a19335ab:3733
+invokeGuardedCallbackAndCatchFirstError @ chunk-WERSD76P.js?v=a19335ab:3736
+executeDispatch @ chunk-WERSD76P.js?v=a19335ab:7014
+processDispatchQueueItemsInOrder @ chunk-WERSD76P.js?v=a19335ab:7034
+processDispatchQueue @ chunk-WERSD76P.js?v=a19335ab:7043
+dispatchEventsForPlugins @ chunk-WERSD76P.js?v=a19335ab:7051
+(anonymous) @ chunk-WERSD76P.js?v=a19335ab:7174
+batchedUpdates$1 @ chunk-WERSD76P.js?v=a19335ab:18913
+batchedUpdates @ chunk-WERSD76P.js?v=a19335ab:3579
+dispatchEventForPluginEventSystem @ chunk-WERSD76P.js?v=a19335ab:7173
+dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay @ chunk-WERSD76P.js?v=a19335ab:5478
+dispatchEvent @ chunk-WERSD76P.js?v=a19335ab:5472
+dispatchDiscreteEvent @ chunk-WERSD76P.js?v=a19335ab:5449Understand this error
+Console.js:61 Error sending message: Error: Falha ao enviar mensagem
+    at Object.sendChatMessage [as mutationFn] (openai.ts:36:11)

@@ -1,0 +1,68 @@
+Passo 1 – Preparar o ambiente
+
+Tenha uma conta na OpenAI e uma API Key.
+
+Escolha o ambiente de desenvolvimento: pode ser Python, Node.js, ou até ferramentas sem código (Make.com, n8n, Bubble).
+
+🔹 Passo 2 – Extrair o texto do PDF
+
+A API da OpenAI não lê PDFs diretamente. Primeiro, é necessário extrair o texto.
+Opções:
+
+Python → bibliotecas como PyPDF2, pdfplumber ou pymupdf.
+
+Node.js → bibliotecas como pdf-parse.
+
+No-code → módulos prontos no Make.com ou n8n que já extraem texto de PDFs.
+
+Exemplo em Python com pdfplumber:
+
+import pdfplumber
+
+texto = ""
+with pdfplumber.open("meu_arquivo.pdf") as pdf:
+    for pagina in pdf.pages:
+        texto += pagina.extract_text()
+
+🔹 Passo 3 – Enviar o texto para a API da OpenAI
+
+Após extrair, você envia o conteúdo (ou partes dele) para a API.
+Se o PDF for muito grande, divida em chunks (pedaços de 1.000 a 3.000 tokens).
+
+Exemplo em Python usando o modelo gpt-4o-mini:
+
+from openai import OpenAI
+
+client = OpenAI(api_key="SUA_API_KEY")
+
+resposta = client.chat.completions.create(
+    model="gpt-4o-mini",
+    messages=[
+        {"role": "system", "content": "Você é um assistente especializado em análise de documentos."},
+        {"role": "user", "content": f"Analise o seguinte texto do PDF:\n{texto[:3000]}"}
+    ]
+)
+
+print(resposta.choices[0].message.content)
+
+🔹 Passo 4 – Interação em formato de Chatbot
+
+Se quiser que o usuário faça perguntas sobre o PDF, use a técnica RAG (Retrieval-Augmented Generation):
+
+Indexe o texto do PDF em um banco vetorial (como FAISS, Pinecone, Weaviate).
+
+Quando o usuário pergunta, o sistema busca o trecho mais relevante.
+
+Esse trecho é enviado junto com a pergunta para a API.
+
+Isso permite que o chatbot responda sobre PDFs longos sem estourar o limite de tokens.
+
+🔹 Passo 5 – Ferramentas No-code
+
+Se não quiser programar:
+
+Make.com ou n8n:
+
+Upload do PDF → Módulo de extração → Envio para OpenAI → Resposta no WhatsApp/Telegram.
+
+ChatGPT Plus (com GPT-4o): já lê PDFs diretamente no ChatGPT Enterprise/Teams ou usando plugins.
